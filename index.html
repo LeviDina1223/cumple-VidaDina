@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>❤️ Feliz Cumpleaños Dina ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<!-- ========================= -->
+<!-- FONDO -->
+<!-- ========================= -->
+
+<canvas id="stars"></canvas>
+<canvas id="fireworks"></canvas>
+<canvas id="confetti"></canvas>
+
+<div id="floatingHearts"></div>
+<div id="petals"></div>
+
+<!-- ========================= -->
+<!-- PANTALLA DE INICIO -->
+<!-- ========================= -->
+
+<section id="intro">
+
+<div class="glass">
+
+<h2 class="smallTitle">
+Hay alguien muy especial que cumple añitos hoy...
+</h2>
+
+<h1 id="mainTitle">
+DINA
+</h1>
+
+<p class="subtitle">
+
+Hoy quiero regalarte algo diferente.
+
+</p>
+
+<button id="startButton">
+
+✨ Toca para comenzar ✨
+
+</button>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- EXPERIENCIA -->
+<!-- ========================= -->
+
+<section id="experience">
+
+<div class="starsOverlay"></div>
+
+<!-- corazón -->
+
+<div id="heartContainer">
+
+<div class="heart"></div>
+
+</div>
+
+<!-- titulo -->
+
+<div class="birthdayContainer">
+
+<h1 class="birthday">
+
+🎂 Feliz Cumpleaños 🎉
+
+</h1>
+
+<h1 class="name">
+
+    🌹 DINA 🌹
+
+</h1>
+
+</div>
+
+<!-- contador -->
+
+<div class="counterGlass">
+
+<h2>
+
+    ❤️ Nuestra Historia ❤️
+
+</h2>
+
+<div id="loveCounter">
+
+00
+
+</div>
+
+</div>
+
+<!-- carta -->
+
+<section class="letterSection">
+
+<div class="letter">
+
+<h2>
+
+💌 PARA TI 💌
+
+</h2>
+
+<div id="typingText">
+
+</div>
+
+</div>
+
+</section>
+
+<!-- galeria -->
+
+<section class="gallerySection">
+
+<h2>
+
+    📷 Nuestros Recuerdos 📷
+
+</h2>
+
+<div class="gallery">
+
+<div class="photo">
+
+<img src="imagenes/foto1.jpg">
+
+</div>
+
+<div class="photo">
+
+<img src="imagenes/foto2.jpg">
+
+</div>
+
+<div class="photo">
+
+<img src="imagenes/foto3.jpg">
+
+</div>
+
+<div class="photo">
+
+<img src="imagenes/foto4.jpg">
+
+</div>
+
+<div class="photo">
+
+<img src="imagenes/foto5.jpg">
+
+</div>
+
+</div>
+
+</section>
+
+<!-- pastel -->
+
+<section class="cakeSection">
+
+<h2>
+
+    🤞🏻 Pide un deseo ❤️
+
+</h2>
+
+<div class="cake">
+
+<div class="candle">
+
+<div class="flame"></div>
+
+</div>
+
+<div class="cakeBody"></div>
+
+</div>
+
+<button id="blowButton">
+
+Apagar Velita 🕯️
+
+</button>
+
+</section>
+
+<!-- regalo -->
+
+<section class="giftSection">
+
+<h2>
+
+Tengo un regalo para ti
+
+</h2>
+
+<div id="giftBox">
+
+🎁
+
+</div>
+
+</section>
+
+<!-- mensaje oculto -->
+
+<section id="hiddenMessage">
+
+<div class="glassCard">
+
+<h1>
+
+    ❤️ TE AMO VIDITA ❤️
+
+</h1>
+
+<p>
+
+Gracias por existir.
+
+Gracias por llegar a mi vida.
+
+Gracias por regalarme tantos momentos hermosos.
+
+Este es el primer cumpleaños que tengo la dicha de celebrar contigo.
+
+Y espero que sea el primero de muchísimos más.
+
+</p>
+
+<p>
+YO SE QUE LOS DETALLES SE DEBEN DEMOSTRAR A UNA PERSONA QUE AMAS POR LO QUE ES Y NO POR LO QUE TIENE.
+PERO QUIERO QUE SEPAS QUE ESTA ES MI MANERA, O COMO DIRIA UN INFORMATICO 
+"SI LO PUEDES IMAGINAR LO PUEDES PROGRAMAR CADA CODIGO, CADA LINEA, SE HACE CON EL CORAZON PERO ESTA VEZ LA HIZE PENSANDO EN TI 😇 Y CON EL CORAZON EN LA MANO 💘"
+ESPERO QUE HOY TE GUSTE LAS SORPRESAS 🎈 QUE PREPARE PARA TI 🎁
+
+🎊 TE DESEO FELIZ CUMPLEAÑOS 🎉
+Con Todo Mi Amor...
+LEVIT ❤️
+
+</p>
+
+</div>
+
+</section>
+
+</section>
+
+<!-- reproductor -->
+
+<audio
+id="music"
+loop>
+
+<source
+src="audio/musica.mp3"
+type="audio/mpeg">
+
+</audio>
+
+<!-- ========================= -->
+<!-- BOTÓN MÚSICA -->
+<!-- ========================= -->
+
+<button id="musicButton">
+
+🎵
+
+</button>
+
+<!-- ========================= -->
+<!-- CARGA -->
+<!-- ========================= -->
+
+<div id="loader">
+
+<div class="loaderHeart">
+
+❤️
+
+</div>
+
+<p>
+
+Preparando una sorpresa...
+
+</p>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,1219 @@
+/* =====================================================
+   CUMPLEAÑOS DINA ❤️
+   STYLE.CSS - PARTE 2
+   Diseño base + bienvenida + fondos
+===================================================== */
+
+
+/* =========================
+   VARIABLES GENERALES
+========================= */
+
+:root {
+
+    --pink: #ff4f9a;
+    --light-pink: #ffb6d9;
+    --purple: #8e44ff;
+    --dark: #080018;
+    --glass: rgba(255,255,255,0.12);
+    --white: #ffffff;
+
+}
+
+
+/* =========================
+   RESET
+========================= */
+
+* {
+
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+
+}
+
+
+html {
+
+    scroll-behavior:smooth;
+
+}
+
+
+body {
+
+    width:100%;
+    min-height:100vh;
+    overflow-x:hidden;
+    background:
+    radial-gradient(circle at top,#34105c,#080018 60%);
+    color:white;
+
+}
+
+
+/* =========================
+   CANVAS ANIMADOS
+========================= */
+
+canvas {
+
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    z-index:1;
+
+}
+
+
+#stars {
+
+    z-index:0;
+
+}
+
+
+#fireworks {
+
+    z-index:20;
+
+}
+
+
+#confetti {
+
+    z-index:30;
+
+}
+
+
+
+/* =========================
+   ELEMENTOS FLOTANTES
+========================= */
+
+
+#floatingHearts,
+#petals {
+
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:10;
+
+}
+
+
+
+/* =========================
+   LOADER INICIAL
+========================= */
+
+
+#loader {
+
+    position:fixed;
+    inset:0;
+    background:#080018;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+    transition:1s;
+
+}
+
+
+.loaderHeart {
+
+    font-size:80px;
+    animation:pulse 1s infinite;
+
+}
+
+
+#loader p {
+
+    margin-top:20px;
+    font-size:18px;
+    letter-spacing:2px;
+
+}
+
+
+
+/* =========================
+   PANTALLA INTRO
+========================= */
+
+
+#intro {
+
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    position:relative;
+    z-index:5;
+    padding:20px;
+
+}
+
+
+.glass {
+
+    width:min(90%,600px);
+    padding:45px 35px;
+    border-radius:30px;
+
+    background:
+    rgba(255,255,255,0.10);
+
+    backdrop-filter:blur(15px);
+
+    border:
+    1px solid rgba(255,255,255,0.25);
+
+    box-shadow:
+    0 0 40px rgba(255,79,154,.35);
+
+    animation:
+    appear 2s ease;
+
+}
+
+
+
+.smallTitle {
+
+    font-size:22px;
+    font-weight:300;
+    color:#ffd5e8;
+
+}
+
+
+
+#mainTitle {
+
+    margin:20px 0;
+
+    font-family:'Great Vibes', cursive;
+
+    font-size:
+    clamp(80px,15vw,150px);
+
+    color:white;
+
+    text-shadow:
+
+    0 0 10px var(--pink),
+    0 0 30px var(--pink),
+    0 0 60px var(--purple);
+
+
+    animation:
+    glow 3s infinite alternate;
+
+}
+
+
+
+.subtitle {
+
+    font-size:18px;
+    opacity:.9;
+    margin-bottom:35px;
+
+}
+
+
+
+/* =========================
+   BOTONES
+========================= */
+
+
+button {
+
+    border:none;
+    cursor:pointer;
+
+}
+
+
+
+#startButton {
+
+    padding:18px 35px;
+
+    border-radius:50px;
+
+    background:
+    linear-gradient(
+    45deg,
+    var(--pink),
+    var(--purple)
+    );
+
+    color:white;
+
+    font-size:18px;
+
+    box-shadow:
+    0 0 25px rgba(255,79,154,.8);
+
+    transition:.4s;
+
+}
+
+
+
+#startButton:hover {
+
+    transform:
+    scale(1.08);
+
+    box-shadow:
+    0 0 45px rgba(255,79,154,1);
+
+}
+
+
+
+/* =========================
+   EXPERIENCIA PRINCIPAL
+========================= */
+
+
+#experience {
+
+    display:none;
+
+    position:relative;
+
+    min-height:100vh;
+
+    padding:
+    40px 20px 100px;
+
+    z-index:5;
+
+    text-align:center;
+
+}
+
+
+
+/* =========================
+   CORAZON CENTRAL
+========================= */
+
+
+#heartContainer {
+
+    margin:
+    40px auto;
+
+    width:180px;
+    height:180px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+}
+
+
+
+.heart {
+
+    width:100px;
+    height:100px;
+
+    background:
+    linear-gradient(
+    45deg,
+    #ff1744,
+    #ff80ab
+    );
+
+    position:relative;
+
+    transform:
+    rotate(-45deg);
+
+    animation:
+    heartbeat 1.3s infinite;
+
+    filter:
+    drop-shadow(
+    0 0 25px #ff1744
+    );
+
+}
+
+
+
+.heart::before,
+.heart::after {
+
+    content:"";
+
+    position:absolute;
+
+    width:100px;
+    height:100px;
+
+    background:inherit;
+
+    border-radius:50%;
+
+}
+
+
+
+.heart::before {
+
+    top:-50px;
+    left:0;
+
+}
+
+
+
+.heart::after {
+
+    left:50px;
+    top:0;
+
+}
+
+
+
+/* =========================
+   TITULOS
+========================= */
+
+
+.birthday {
+
+    font-size:
+    clamp(35px,7vw,70px);
+
+    font-weight:700;
+
+}
+
+
+
+.name {
+
+    font-family:
+    'Allura',
+    cursive;
+
+    font-size:
+    clamp(80px,14vw,140px);
+
+    color:
+    #ffd1e7;
+
+    text-shadow:
+    0 0 30px var(--pink);
+
+}
+
+/* =====================================================
+   CUMPLEAÑOS DINA ❤️
+   STYLE.CSS - PARTE 3
+   Continuación: elementos interactivos
+===================================================== */
+
+
+/* =========================
+   CONTADOR
+========================= */
+
+
+.counterGlass {
+
+    margin:60px auto;
+
+    width:min(90%,500px);
+
+    padding:30px;
+
+    border-radius:25px;
+
+    background:
+    rgba(255,255,255,.10);
+
+    backdrop-filter:
+    blur(15px);
+
+    border:
+    1px solid rgba(255,255,255,.25);
+
+    box-shadow:
+    0 0 30px rgba(255,79,154,.3);
+
+}
+
+
+.counterGlass h2 {
+
+    font-size:28px;
+    margin-bottom:20px;
+
+}
+
+
+#loveCounter {
+
+    font-size:35px;
+
+    font-weight:700;
+
+    color:#ffd1e7;
+
+}
+
+
+
+/* =========================
+   CARTA ROMANTICA
+========================= */
+
+
+.letterSection {
+
+    margin:
+    80px auto;
+
+    display:flex;
+    justify-content:center;
+
+}
+
+
+
+.letter {
+
+    width:min(95%,750px);
+
+    padding:
+    40px;
+
+    background:
+
+    linear-gradient(
+    145deg,
+    rgba(255,255,255,.18),
+    rgba(255,255,255,.06)
+    );
+
+    border-radius:30px;
+
+    backdrop-filter:
+    blur(15px);
+
+    border:
+    1px solid rgba(255,255,255,.25);
+
+    box-shadow:
+
+    0 0 50px rgba(255,79,154,.25);
+
+}
+
+
+
+.letter h2 {
+
+    font-family:
+    'Poppins',
+    cursive;
+
+    font-size:55px;
+
+    color:#ffd1e7;
+
+    margin-bottom:25px;
+
+}
+
+
+
+#typingText {
+
+    text-align:left;
+
+    line-height:1.9;
+
+    font-size:17px;
+
+    white-space:pre-line;
+
+}
+
+
+
+/* =========================
+   GALERIA
+========================= */
+
+
+.gallerySection {
+
+    margin:
+    100px auto;
+
+}
+
+
+
+.gallerySection h2 {
+
+    font-size:40px;
+
+    margin-bottom:50px;
+
+}
+
+
+
+.gallery {
+
+    display:flex;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+    gap:25px;
+
+    perspective:1000px;
+
+}
+
+
+
+.photo {
+
+    width:220px;
+
+    height:280px;
+
+    border-radius:25px;
+
+    overflow:hidden;
+
+    transform-style:preserve-3d;
+
+    transition:.6s;
+
+    box-shadow:
+
+    0 20px 40px rgba(0,0,0,.5);
+
+}
+
+
+
+.photo:hover {
+
+    transform:
+
+    rotateY(20deg)
+
+    rotateX(10deg)
+
+    scale(1.08);
+
+}
+
+
+
+.photo img {
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+}
+
+
+
+/* =========================
+   PASTEL
+========================= */
+
+
+.cakeSection {
+
+    margin:
+    100px auto;
+
+}
+
+
+
+.cakeSection h2 {
+
+    font-size:35px;
+
+    margin-bottom:40px;
+
+}
+
+
+
+.cake {
+
+    position:relative;
+
+    width:200px;
+
+    height:150px;
+
+    margin:auto;
+
+}
+
+
+
+.cakeBody {
+
+    position:absolute;
+
+    bottom:0;
+
+    width:200px;
+
+    height:90px;
+
+    background:
+
+    linear-gradient(
+    #ff8acb,
+    #ff3f9f
+    );
+
+    border-radius:
+
+    20px 20px 10px 10px;
+
+    box-shadow:
+
+    0 0 30px #ff4f9a;
+
+}
+
+
+
+.candle {
+
+    position:absolute;
+
+    top:-50px;
+
+    left:90px;
+
+    width:20px;
+
+    height:60px;
+
+    background:white;
+
+    border-radius:10px;
+
+}
+
+
+
+.flame {
+
+    width:25px;
+
+    height:35px;
+
+    background:
+
+    radial-gradient(
+    orange,
+    yellow
+    );
+
+    border-radius:
+
+    50%;
+
+    position:absolute;
+
+    top:-30px;
+
+    left:-3px;
+
+    animation:
+
+    flameMove .7s infinite alternate;
+
+}
+
+
+
+#blowButton {
+
+    margin-top:40px;
+
+    padding:15px 30px;
+
+    border-radius:50px;
+
+    color:white;
+
+    background:
+
+    linear-gradient(
+    45deg,
+    #ff4f9a,
+    #8e44ff
+    );
+
+}
+
+
+
+/* =========================
+   REGALO
+========================= */
+
+
+.giftSection {
+
+    margin:
+    100px auto;
+
+}
+
+
+
+.giftSection h2 {
+
+    font-size:35px;
+
+}
+
+
+
+#giftBox {
+
+    font-size:120px;
+
+    margin-top:40px;
+
+    cursor:pointer;
+
+    transition:.5s;
+
+    display:inline-block;
+
+}
+
+
+
+#giftBox:hover {
+
+    transform:
+
+    scale(1.2)
+
+    rotate(10deg);
+
+}
+
+
+
+/* =========================
+   MENSAJE FINAL
+========================= */
+
+
+#hiddenMessage {
+
+    display:none;
+
+    min-height:70vh;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+
+
+.glassCard {
+
+    max-width:700px;
+
+    padding:50px;
+
+    border-radius:35px;
+
+    background:
+
+    rgba(255,255,255,.12);
+
+    backdrop-filter:
+
+    blur(20px);
+
+    box-shadow:
+
+    0 0 60px rgba(255,79,154,.5);
+
+}
+
+
+
+.glassCard h1 {
+
+    font-family:
+    'Dancing Script',
+    cursive;
+
+    font-size:80px;
+
+    color:#ffb6d9;
+
+}
+
+
+
+.glassCard p {
+
+    margin-top:30px;
+
+    line-height:2;
+
+    font-size:18px;
+
+}
+
+
+
+/* =========================
+   BOTON MUSICA
+========================= */
+
+
+#musicButton {
+
+    position:fixed;
+
+    right:25px;
+
+    bottom:25px;
+
+    width:60px;
+
+    height:60px;
+
+    border-radius:50%;
+
+    background:
+
+    linear-gradient(
+    45deg,
+    #ff4f9a,
+    #8e44ff
+    );
+
+    color:white;
+
+    font-size:25px;
+
+    z-index:100;
+
+    box-shadow:
+
+    0 0 30px #ff4f9a;
+
+}
+
+
+
+/* =========================
+   ANIMACIONES
+========================= */
+
+
+@keyframes heartbeat {
+
+    0%,100%{
+
+        transform:
+        rotate(-45deg)
+        scale(1);
+
+    }
+
+
+    50%{
+
+        transform:
+        rotate(-45deg)
+        scale(1.2);
+
+    }
+
+}
+
+
+
+@keyframes pulse {
+
+
+    50%{
+
+        transform:
+        scale(1.2);
+
+    }
+
+}
+
+
+
+@keyframes glow {
+
+
+    from{
+
+        filter:
+        brightness(1);
+
+    }
+
+
+    to{
+
+        filter:
+        brightness(1.5);
+
+    }
+
+}
+
+
+
+@keyframes appear {
+
+
+    from{
+
+        opacity:0;
+
+        transform:
+        translateY(50px);
+
+    }
+
+
+    to{
+
+        opacity:1;
+
+        transform:
+        translateY(0);
+
+    }
+
+}
+
+
+
+@keyframes flameMove {
+
+
+    from{
+
+        transform:
+        scale(1);
+
+    }
+
+
+    to{
+
+        transform:
+        scale(1.15)
+        rotate(5deg);
+
+    }
+
+}
+
+
+
+/* =========================
+   CORAZONES FLOTANTES
+========================= */
+
+
+.floatingHeart {
+
+    position:absolute;
+
+    color:#ff4f9a;
+
+    animation:
+
+    floatUp 8s linear infinite;
+
+}
+
+
+
+@keyframes floatUp {
+
+
+    from{
+
+        transform:
+        translateY(100vh)
+        scale(.5);
+
+        opacity:1;
+
+    }
+
+
+    to{
+
+        transform:
+        translateY(-20vh)
+        scale(1.5);
+
+        opacity:0;
+
+    }
+
+}
+
+
+
+/* =========================
+   PETALOS
+========================= */
+
+
+.petal {
+
+    position:absolute;
+
+    width:15px;
+
+    height:20px;
+
+    background:#ff8abf;
+
+    border-radius:
+
+    50% 0 50% 0;
+
+    animation:
+
+    fall 10s linear infinite;
+
+}
+
+
+
+@keyframes fall {
+
+
+    from{
+
+        transform:
+        translateY(-10vh)
+        rotate(0deg);
+
+    }
+
+
+    to{
+
+        transform:
+        translateY(110vh)
+        rotate(360deg);
+
+    }
+
+}
+
+
+
+/* =========================
+   MOVILES
+========================= */
+
+
+@media(max-width:600px){
+
+
+    .glass {
+
+        padding:
+        30px 20px;
+
+    }
+
+
+    .letter {
+
+        padding:
+        25px;
+
+    }
+
+
+    .gallery {
+
+        flex-direction:
+        column;
+
+        align-items:center;
+
+    }
+
+
+    .photo {
+
+        width:85%;
+
+        height:300px;
+
+    }
+
+
+    .glassCard h1 {
+
+        font-size:55px;
+
+    }
+
+
+}
